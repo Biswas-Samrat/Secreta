@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #FAFAFA;
+  color: #2D3748;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
