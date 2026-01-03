@@ -1,28 +1,25 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface BookingModalProps {
     isOpen: boolean;
     onClose: () => void;
 }
 
-type Step = 'date' | 'time' | 'people' | 'confirmation';
+type Step = 'date' | 'time' | 'people';
 
 const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
     const [step, setStep] = useState<Step>('date');
     const [selectedDate, setSelectedDate] = useState<number | null>(null);
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [selectedPeople, setSelectedPeople] = useState<number | null>(null);
+    const { t, language } = useLanguage();
 
     if (!isOpen) return null;
 
     // Mock Calendar Data
     const daysInMonth = Array.from({ length: 31 }, (_, i) => i + 1);
-    const weekDays = ['D.', 'S.', 'T.', 'Q.', 'Q.', 'S.', 'S.']; // Sun, Mon, Tue, Wed, Thu, Fri, Sat (Portuguese)
-
-    // Starting day of the week for Jan 2026 (Thursday = 4)
-    // But let's just mock it to look like the screenshot (starts with 29, 30, 31 faded)
-    // Screenshot row 1: 29 30 31 1 2 3 4. 1st is Thursday? No, in screenshot 1st is Q (Quinta/Thursday).
-    // Yes, Jan 1 2026 is a Thursday.
+    const weekDays = ['D.', 'S.', 'T.', 'Q.', 'Q.', 'S.', 'S.']; // Sun, Mon, Tue, Wed, Thu, Fri, Sat (Portuguese/Generic)
     const emptyDays = [29, 30, 31]; // Previous month
 
     const timeSlots = [
@@ -48,7 +45,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
     const handlePeopleClick = (num: number) => {
         setSelectedPeople(num);
         // Here you would typically submit the booking
-        alert(`Booking Confirmed!\nDate: Jan ${selectedDate}, 2026\nTime: ${selectedTime}\nPeople: ${num}`);
+        alert(`${t.booking.confirmAlert}\n${t.booking.stepDate}: ${t.booking.months.jan} ${selectedDate}, 2026\n${t.booking.stepTime}: ${selectedTime}\n${t.booking.stepPeople}: ${num}`);
         onClose();
         // Reset for next time
         setStep('date');
@@ -57,7 +54,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
         setSelectedPeople(null);
     };
 
-
+    const monthName = t.booking.months.jan + (language === 'pt' ? ' De' : ' ') + ' 2026';
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-opacity">
@@ -69,7 +66,6 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                 <div className="bg-gray-50 px-6 py-4 flex items-center justify-between border-b border-gray-100">
                     {/* Custom Breadcrumb-like Nav based on screenshot */}
                     <div className="flex bg-gray-200/50 p-1 rounded-full w-full max-w-xs justify-between relative overflow-hidden">
-                        {/* This is a simplified nav bar to emulate the look */}
                         <div
                             className={`
                     flex-1 flex items-center justify-center gap-2 py-1.5 rounded-full text-xs font-semibold z-10 cursor-pointer transition-all
@@ -77,7 +73,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                   `}
                             onClick={() => setStep('date')}
                         >
-                            {selectedDate ? `${selectedDate}/01` : 'Data'}
+                            {selectedDate ? `${selectedDate}/01` : t.booking.stepDate}
                             {step === 'date' && (
                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                             )}
@@ -92,7 +88,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                   `}
                             onClick={() => selectedDate && setStep('time')}
                         >
-                            {selectedTime ? selectedTime : 'Hora'}
+                            {selectedTime ? selectedTime : t.booking.stepTime}
                             {step === 'time' && (
                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             )}
@@ -107,7 +103,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                   `}
                             onClick={() => selectedTime && setStep('people')}
                         >
-                            {selectedPeople ? `${selectedPeople}` : 'Pess...'}
+                            {selectedPeople ? `${selectedPeople}` : t.booking.stepPeople}
                             {step === 'people' && (
                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                             )}
@@ -128,7 +124,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                         <div className="animate-fadeIn">
                             <div className="flex items-center justify-between mb-6">
                                 <button className="p-1 text-gray-300 hover:text-gray-500"><svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg></button>
-                                <h3 className="text-xl font-bold text-gray-900">Janeiro De 2026</h3>
+                                <h3 className="text-xl font-bold text-gray-900 capitalize">{monthName}</h3>
                                 <button className="p-1 text-gray-900 hover:text-gray-700"><svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg></button>
                             </div>
 
@@ -168,7 +164,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                     {/* Time Step */}
                     {step === 'time' && (
                         <div className="animate-fadeIn">
-                            <h3 className="text-lg font-bold text-gray-900 mb-4">Jantar/Dinner</h3>
+                            <h3 className="text-lg font-bold text-gray-900 mb-4">{t.booking.dinner}</h3>
                             <div className="grid grid-cols-4 gap-3">
                                 {timeSlots.map(time => (
                                     <button
@@ -191,7 +187,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                     {/* People Step */}
                     {step === 'people' && (
                         <div className="animate-fadeIn">
-                            <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">Número de pessoas</h3>
+                            <h3 className="text-xl font-bold text-gray-900 mb-6 text-center">{t.booking.titlePeople}</h3>
                             <div className="grid grid-cols-4 gap-3 mb-6">
                                 {peopleOptions.map(num => (
                                     <button
@@ -210,7 +206,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                             </div>
 
                             <button className="w-full text-center text-sm font-semibold underline text-gray-900 hover:text-booking-teal flex items-center justify-center gap-1">
-                                Opções de mais pessoas
+                                {t.booking.moreOptions}
                                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
                             </button>
                         </div>
@@ -220,7 +216,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
                 {/* Footer info text */}
                 <div className="p-4 text-center border-t border-gray-50">
                     <p className="text-[10px] text-gray-400 leading-relaxed max-w-xs mx-auto">
-                        As ofertas baseiam-se na hora, na data e no número de clientes e podem variar à medida que continua o processo de reserva.
+                        {t.booking.disclaimer}
                     </p>
                 </div>
             </div>

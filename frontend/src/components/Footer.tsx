@@ -1,6 +1,9 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Footer: React.FC = () => {
+    const { t } = useLanguage();
+
     return (
         <footer className="bg-dark text-white pt-16 pb-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -11,30 +14,30 @@ const Footer: React.FC = () => {
                             <span className="text-2xl font-bold font-sans text-white">Secreta</span>
                         </div>
                         <p className="text-gray-400 text-sm">
-                            Discover the secret to great food and amazing atmosphere.
+                            {t.footer.tagline}
                         </p>
                     </div>
 
                     <div>
-                        <h4 className="text-lg font-bold mb-4 text-secondary">Links</h4>
+                        <h4 className="text-lg font-bold mb-4 text-secondary">{t.footer.linksTitle}</h4>
                         <ul className="space-y-2 text-sm text-gray-400">
-                            <li><a href="#" className="hover:text-white transition-colors">Home</a></li>
-                            <li><a href="#menu" className="hover:text-white transition-colors">Menu</a></li>
-                            <li><a href="#info" className="hover:text-white transition-colors">Contact</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">Reserve</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">{t.navbar.home}</a></li>
+                            <li><a href="#menu" className="hover:text-white transition-colors">{t.navbar.menu}</a></li>
+                            <li><a href="#info" className="hover:text-white transition-colors">{t.footer.contactTitle}</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">{t.navbar.reserve}</a></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h4 className="text-lg font-bold mb-4 text-secondary">Legal</h4>
+                        <h4 className="text-lg font-bold mb-4 text-secondary">{t.footer.legalTitle}</h4>
                         <ul className="space-y-2 text-sm text-gray-400">
-                            <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">{t.footer.privacy}</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">{t.footer.terms}</a></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h4 className="text-lg font-bold mb-4 text-secondary">Follow Us</h4>
+                        <h4 className="text-lg font-bold mb-4 text-secondary">{t.footer.followUs}</h4>
                         <div className="flex space-x-4">
                             <a href="#" className="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary transition-colors">
                                 Facebook
@@ -47,7 +50,7 @@ const Footer: React.FC = () => {
                 </div>
 
                 <div className="border-t border-gray-700 pt-8 text-center text-gray-500 text-sm">
-                    &copy; {new Date().getFullYear()} Secreta Restaurant. All rights reserved.
+                    &copy; {new Date().getFullYear()} {t.footer.rights}
                 </div>
             </div>
         </footer>

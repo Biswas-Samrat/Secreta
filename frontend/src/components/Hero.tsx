@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { restaurantInfo } from '../data';
 import BookingModal from './BookingModal';
+import { useLanguage } from '../context/LanguageContext';
 
 const Hero: React.FC = () => {
     const [isBookingOpen, setIsBookingOpen] = useState(false);
+    const { t } = useLanguage();
 
     const scrollToMenu = () => {
         const menuSection = document.getElementById('menu');
@@ -23,18 +25,18 @@ const Hero: React.FC = () => {
                     <div className="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
                         <div className="mb-12 lg:mb-0 text-center lg:text-left">
                             <div className="inline-block mt-5 px-4 py-1.5 mb-6 rounded-full bg-white border border-secondary/50 text-emerald-600 text-sm font-semibold tracking-wide shadow-sm">
-                                {restaurantInfo.type} • {restaurantInfo.priceRange}
+                                {t.hero.type} • {restaurantInfo.priceRange}
                             </div>
                             <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                                Enjoy the taste of <span className="text-primary relative">
-                                    Portugal
+                                {t.hero.titleStart} <span className="text-primary relative">
+                                    {t.hero.titleEnd}
                                     <svg className="absolute w-full h-3 -bottom-1 left-0 text-primary opacity-30" viewBox="0 0 100 10" preserveAspectRatio="none">
                                         <path d="M0 5 Q 50 10 100 5 L 100 0 Q 50 5 0 0 Z" fill="currentColor" />
                                     </svg>
                                 </span>
                             </h1>
                             <p className="text-xl text-gray-600 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                                Experience the authentic flavors of Secreta in a cozy, beautiful atmosphere. Rated {restaurantInfo.rating} by over {restaurantInfo.reviewCount} happy customers.
+                                {t.hero.description}
                             </p>
 
                             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
@@ -42,25 +44,25 @@ const Hero: React.FC = () => {
                                     onClick={() => setIsBookingOpen(true)}
                                     className="bg-primary hover:bg-red-500 text-white px-8 py-3.5 rounded-2xl font-semibold shadow-lg shadow-red-200 transition-all transform hover:-translate-y-1"
                                 >
-                                    Reserve a Table
+                                    {t.hero.reserveButton}
                                 </button>
                                 <button
                                     onClick={scrollToMenu}
                                     className="bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 px-8 py-3.5 rounded-2xl font-semibold shadow-sm transition-all hover:shadow-md"
                                 >
-                                    View Menu
+                                    {t.hero.viewMenuButton}
                                 </button>
                             </div>
 
                             <div className="mt-10 flex items-center justify-center lg:justify-start gap-6 text-sm text-gray-500 font-medium">
                                 <div className="flex items-center gap-2">
-                                    <span className="w-2 h-2 rounded-full bg-green-500"></span> Dine-in
+                                    <span className="w-2 h-2 rounded-full bg-green-500"></span> {t.hero.dineIn}
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="w-2 h-2 rounded-full bg-green-500"></span> Takeaway
+                                    <span className="w-2 h-2 rounded-full bg-green-500"></span> {t.hero.takeaway}
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="w-2 h-2 rounded-full bg-green-500"></span> Delivery
+                                    <span className="w-2 h-2 rounded-full bg-green-500"></span> {t.hero.delivery}
                                 </div>
                             </div>
                         </div>
@@ -90,8 +92,8 @@ const Hero: React.FC = () => {
                                     <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
                                 </div>
                                 <div>
-                                    <div className="font-bold text-gray-900">{restaurantInfo.rating} Stars</div>
-                                    <div className="text-xs text-gray-500">{restaurantInfo.reviewCount} Reviews</div>
+                                    <div className="font-bold text-gray-900">{restaurantInfo.rating} {t.hero.stars}</div>
+                                    <div className="text-xs text-gray-500">{restaurantInfo.reviewCount} {t.hero.reviews}</div>
                                 </div>
                             </div>
                         </div>
